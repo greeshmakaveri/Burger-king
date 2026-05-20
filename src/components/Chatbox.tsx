@@ -135,14 +135,36 @@ export default function Chatbox() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-full glass flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37] hover:text-[#16100E] transition-colors shadow-2xl"
-      >
-        {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
-      </motion.button>
+      <div className="relative flex items-center gap-4">
+        <AnimatePresence>
+          {!isOpen && (
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              className="absolute right-20 bottom-1 w-64 glass p-3 rounded-xl border border-[#D4AF37]/30 shadow-lg flex items-start gap-3 cursor-pointer hover:bg-[#D4AF37]/10 transition-colors"
+              onClick={() => setIsOpen(true)}
+            >
+              <div className="w-8 h-8 shrink-0 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37]">
+                <Coffee className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-[#F7E7CE] font-sans text-xs font-semibold mb-1">AI Recommendation</p>
+                <p className="text-[#E8DCCB]/80 font-sans text-xs leading-relaxed">Try our Director's Matcha with Oat Milk! ✨</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-14 h-14 rounded-full glass flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37] hover:text-[#16100E] transition-colors shadow-2xl"
+        >
+          {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
+        </motion.button>
+      </div>
     </div>
   );
 }

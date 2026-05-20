@@ -28,30 +28,40 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#16100E]/40 via-[#16100E]/60 to-[#16100E] z-10" />
       </motion.div>
 
-      {/* Floating Particles (Steam effect substitute) */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        {mounted && [...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 rounded-full bg-[#F7E7CE]/20 blur-sm"
-            initial={{
-              y: "100vh",
-              x: Math.random() * window.innerWidth,
-              opacity: 0,
-            }}
-            animate={{
-              y: "-10vh",
-              x: `calc(${Math.random() * 100}vw)`,
-              opacity: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: 10 + Math.random() * 10,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 5,
-            }}
-          />
-        ))}
+      {/* Steam Animation */}
+      <div className="absolute inset-0 z-10 pointer-events-none flex justify-center items-end pb-12 overflow-hidden">
+        {mounted && (
+          <div className="relative w-64 h-96 opacity-40">
+            {[...Array(6)].map((_, i) => (
+              <motion.svg
+                key={i}
+                viewBox="0 0 100 200"
+                className="absolute w-full h-full stroke-[#F7E7CE] mix-blend-screen"
+                style={{ filter: "blur(8px)" }}
+                initial={{ y: 100, opacity: 0, scaleX: 0.8 }}
+                animate={{
+                  y: -300,
+                  opacity: [0, 0.6, 0],
+                  scaleX: 1.5,
+                  x: [0, i % 2 === 0 ? 30 : -30, 0]
+                }}
+                transition={{
+                  duration: 5 + Math.random() * 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: i * 0.9,
+                }}
+              >
+                <path
+                  d="M50,200 C30,150 70,100 50,50 C30,0 70,-50 50,-100"
+                  fill="none"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                />
+              </motion.svg>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="relative z-20 container mx-auto px-6 text-center flex flex-col items-center">

@@ -85,6 +85,18 @@ export default function Testimonials() {
             <ChevronRight className="w-8 h-8" />
           </button>
         </div>
+
+        <div className="flex justify-center gap-3 mt-12 relative z-10">
+          {testimonials.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                currentIndex === index ? "bg-[#D4AF37] scale-125 shadow-[0_0_10px_rgba(212,175,55,0.5)]" : "bg-[#D4AF37]/20 hover:bg-[#D4AF37]/50"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -3,10 +3,15 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+import { Heart, MessageCircle, Camera } from "lucide-react";
+
 const galleryImages = [
-  { id: 1, src: "/images/gallery_1.png", alt: "Vintage Cafe Interior Wide Shot", span: "md:col-span-2 md:row-span-2" },
-  { id: 2, src: "/images/gallery_2.png", alt: "Barista pulling espresso shot", span: "md:col-span-1 md:row-span-1" },
-  { id: 3, src: "/images/gallery_3.png", alt: "Cozy leather armchair corner", span: "md:col-span-1 md:row-span-1" },
+  { id: 1, src: "/images/gallery_1.png", alt: "Vintage Cafe Interior Wide Shot", likes: 342, comments: 28 },
+  { id: 2, src: "/images/gallery_2.png", alt: "Barista pulling espresso shot", likes: 512, comments: 45 },
+  { id: 3, src: "/images/gallery_3.png", alt: "Cozy leather armchair corner", likes: 289, comments: 12 },
+  { id: 4, src: "/images/golden_croissant.png", alt: "Golden Croissant", likes: 843, comments: 67 },
+  { id: 5, src: "/images/directors_matcha.png", alt: "Director's Matcha", likes: 621, comments: 54 },
+  { id: 6, src: "/images/noir_affogato.png", alt: "Noir Affogato", likes: 456, comments: 39 },
 ];
 
 export default function Gallery() {
@@ -20,19 +25,23 @@ export default function Gallery() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-retro text-4xl md:text-5xl text-[#F7E7CE] mb-4">Cinematic Moments</h2>
-          <div className="w-24 h-1 bg-[#D4AF37] mx-auto opacity-50"></div>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Camera className="w-8 h-8 text-[#D4AF37]" />
+            <h2 className="font-retro text-4xl md:text-5xl text-[#F7E7CE]">@RetroReelCafe</h2>
+          </div>
+          <div className="w-24 h-1 bg-[#D4AF37] mx-auto opacity-50 mb-4"></div>
+          <p className="text-[#E8DCCB] font-sans text-sm">Follow us on Instagram for behind-the-scenes magic.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[300px] gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-1 md:gap-4 max-w-5xl mx-auto">
           {galleryImages.map((img, index) => (
             <motion.div
               key={img.id}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`relative rounded-xl overflow-hidden group cursor-pointer border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 transition-colors ${img.span}`}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="relative aspect-square overflow-hidden group cursor-pointer"
             >
               <Image 
                 src={img.src} 
@@ -40,8 +49,15 @@ export default function Gallery() {
                 fill 
                 className="object-cover transition-transform duration-1000 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-[#16100E]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                <span className="text-[#D4AF37] font-sans uppercase tracking-widest text-sm border border-[#D4AF37] px-6 py-2 glass backdrop-blur-sm">View</span>
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-6 text-[#F7E7CE]">
+                <div className="flex items-center gap-2">
+                  <Heart className="w-6 h-6 fill-current" />
+                  <span className="font-sans font-bold">{img.likes}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MessageCircle className="w-6 h-6 fill-current" />
+                  <span className="font-sans font-bold">{img.comments}</span>
+                </div>
               </div>
             </motion.div>
           ))}

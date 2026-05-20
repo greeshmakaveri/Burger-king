@@ -89,7 +89,12 @@ export default function Locations() {
               </div>
               
               <div className="mt-8 pt-6 border-t border-[#D4AF37]/20 relative z-10">
-                <a href="#" className="text-[#D4AF37] text-sm uppercase tracking-widest font-sans hover:text-[#F7E7CE] transition-colors flex items-center gap-2">
+                <a 
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}`} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-[#D4AF37] text-sm uppercase tracking-widest font-sans hover:text-[#F7E7CE] transition-colors flex items-center gap-2"
+                >
                   Get Directions
                 </a>
               </div>

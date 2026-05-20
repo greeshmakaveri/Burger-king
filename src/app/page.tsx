@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Specials from "@/components/Specials";
+import BuildYourOwn from "@/components/BuildYourOwn";
 import Experience from "@/components/Experience";
 import Locations from "@/components/Locations";
 import Gallery from "@/components/Gallery";
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Specials />
+      <BuildYourOwn />
       <Experience />
       <Locations />
       <Gallery />

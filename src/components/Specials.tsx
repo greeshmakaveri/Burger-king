@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useState } from "react";
+import PaymentModal from "./PaymentModal";
 
 const specials = [
   {
@@ -49,6 +51,14 @@ const specials = [
 ];
 
 export default function Specials() {
+  const [selectedItem, setSelectedItem] = useState<typeof specials[0] | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOrder = (item: typeof specials[0]) => {
+    setSelectedItem(item);
+    setIsModalOpen(true);
+  };
+
   return (
     <section id="menu" className="py-24 bg-[#110908] relative">
       <div className="container mx-auto px-6 relative z-10">
@@ -72,6 +82,7 @@ export default function Specials() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: (index % 3) * 0.2 }}
               whileHover={{ y: -10 }}
+              onClick={() => handleOrder(item)}
               className="glass rounded-xl group cursor-pointer border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 transition-all duration-300 relative overflow-hidden flex flex-col h-full"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37]/0 to-[#D4AF37]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
@@ -95,7 +106,7 @@ export default function Specials() {
                 <div className="flex items-center justify-between mt-auto">
                   <span className="text-[#D4AF37] font-retro text-xl">{item.price}</span>
                   <span className="text-xs uppercase tracking-widest text-[#E8DCCB] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Order Now
+                    Add to Cart
                   </span>
                 </div>
               </div>
@@ -103,6 +114,14 @@ export default function Specials() {
           ))}
         </div>
       </div>
+      
+      <PaymentModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        onSuccess={() => setIsModalOpen(false)} 
+        amount={selectedItem?.price || ""} 
+        title={`Order: ${selectedItem?.title}`} 
+      />
     </section>
   );
 }

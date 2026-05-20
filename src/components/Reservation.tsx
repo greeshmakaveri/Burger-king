@@ -3,12 +3,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Clock, Users, CheckCircle2 } from "lucide-react";
+import PaymentModal from "./PaymentModal";
 
 export default function Reservation() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setIsPaymentOpen(true);
+  };
+  
+  const handlePaymentSuccess = () => {
+    setIsPaymentOpen(false);
     setIsSubmitted(true);
     setTimeout(() => setIsSubmitted(false), 5000); // Reset after 5 seconds
   };
@@ -117,6 +124,14 @@ export default function Reservation() {
 
         </div>
       </div>
+      
+      <PaymentModal 
+        isOpen={isPaymentOpen} 
+        onClose={() => setIsPaymentOpen(false)} 
+        onSuccess={handlePaymentSuccess} 
+        amount="$25.00" 
+        title="Reservation Deposit" 
+      />
     </section>
   );
 }
