@@ -1,54 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #F7E7CE;
-  --color-coffee: #4A2C2A;
-  --color-coffee-dark: #16100E;
-  --color-burgundy: #6B1E1E;
-  --color-beige: #E8DCCB;
-  --color-gold: #D4AF37;
+  --color-burger-black: #0A0A0A;
+  --color-burger-dark: #1A1A1A;
+  --color-burger-orange: #FF5A00;
+  --color-burger-yellow: #FFB800;
+  --color-burger-light: #F5F5F5;
   
-  --font-retro: var(--font-playfair), "Times New Roman", serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-bebas: var(--font-bebas-neue), sans-serif;
+  --font-poppins: var(--font-poppins), sans-serif;
 }
 
 :root {
-  --background: var(--color-cream);
-  --foreground: var(--color-coffee-dark);
-}
-
-.dark {
-  --background: var(--color-coffee-dark);
-  --foreground: var(--color-cream);
+  --background: var(--color-burger-black);
+  --foreground: var(--color-burger-light);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-poppins);
   overflow-x: hidden;
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-h1, h2, h3, h4, h5, h6, .font-retro {
-  font-family: var(--font-retro);
-}
-
-/* Film grain effect */
-.film-grain {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-.dark .film-grain {
-  opacity: 0.15;
+h1, h2, h3, h4, h5, h6, .font-bebas {
+  font-family: var(--font-bebas);
 }
 
 /* Smooth Scrolling */
@@ -61,20 +38,39 @@ html {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--color-burger-black);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: var(--color-burger-orange);
   border-radius: 4px;
 }
 
 /* Glassmorphism */
 .glass {
-  background: rgba(247, 231, 206, 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
-.dark .glass {
-  background: rgba(42, 23, 21, 0.4);
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(26,26,26,0.8) 0%, rgba(10,10,10,0.9) 100%);
+  border: 1px solid rgba(255, 90, 0, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(8px);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 90, 0, 0.3);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.3);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #FF5A00, #FFB800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

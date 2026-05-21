@@ -1,28 +1,26 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Specials from "@/components/Specials";
-import BuildYourOwn from "@/components/BuildYourOwn";
-import Experience from "@/components/Experience";
-import Locations from "@/components/Locations";
-import Gallery from "@/components/Gallery";
-import Testimonials from "@/components/Testimonials";
-import RatingOption from "@/components/RatingOption";
-import Reservation from "@/components/Reservation";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/ui/Navbar";
+import HeroSection from "@/components/sections/HeroSection";
+import FeaturedBurgers from "@/components/sections/FeaturedBurgers";
+import BuildYourOwn from "@/components/sections/BuildYourOwn";
+import SpecialOffers from "@/components/sections/SpecialOffers";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import CustomerReviews from "@/components/sections/CustomerReviews";
+import GallerySection from "@/components/sections/GallerySection";
+import ReservationSection from "@/components/sections/ReservationSection";
+import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-screen">
+    <main className="w-full relative selection:bg-[#FF5A00] selection:text-white">
       <Navbar />
-      <Hero />
-      <Specials />
+      <HeroSection />
+      <FeaturedBurgers />
       <BuildYourOwn />
-      <Experience />
-      <Locations />
-      <Gallery />
-      <Testimonials />
-      <RatingOption />
-      <Reservation />
+      <SpecialOffers />
+      <WhyChooseUs />
+      <GallerySection />
+      <CustomerReviews />
+      <ReservationSection />
       <Footer />
     </main>
   );

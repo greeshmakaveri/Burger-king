@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Poppins, Bebas_Neue } from "next/font/google";
 import "./globals.css";
-import CursorGlow from "@/components/CursorGlow";
-import AmbianceToggle from "@/components/AmbianceToggle";
-import Chatbox from "@/components/Chatbox";
+import CustomCursor from "@/components/ui/CustomCursor";
+import AIPopup from "@/components/ui/AIPopup";
+import OrderTrackingSimulation from "@/components/ui/OrderTrackingSimulation";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+const poppins = Poppins({ 
+  weight: ['300', '400', '500', '600', '700'],
+  subsets: ["latin"], 
+  variable: "--font-poppins" 
+});
+const bebas = Bebas_Neue({ 
+  weight: '400',
+  subsets: ["latin"], 
+  variable: "--font-bebas-neue" 
+});
+
+import { CartProvider } from "@/components/CartProvider";
 
 export const metadata: Metadata = {
-  title: "Retro Reel Cafe | Sip Stories, Taste Nostalgia",
-  description: "Experience cinematic vintage aesthetics combined with premium coffee at Retro Reel Cafe.",
+  title: "BurgerLab | Crafted for Cravings",
+  description: "A premium modern burger experience.",
 };
 
 export default function RootLayout({
@@ -19,13 +29,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} ${playfair.variable} antialiased min-h-screen flex flex-col`}>
-        <div className="film-grain"></div>
-        <CursorGlow />
-        <AmbianceToggle />
-        <Chatbox />
-        {children}
+    <html lang="en" className="dark scroll-smooth">
+      <body className={`${poppins.variable} ${bebas.variable} antialiased min-h-screen flex flex-col bg-black text-[#F5F5F5]`}>
+        <CartProvider>
+          <CustomCursor />
+          <AIPopup />
+          <OrderTrackingSimulation />
+          {children}
+        </CartProvider>
       </body>
     </html>
   );
